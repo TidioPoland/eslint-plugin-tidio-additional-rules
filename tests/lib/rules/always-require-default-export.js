@@ -10,10 +10,10 @@ var rule = require('../../../lib/rules/always-require-default-export'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
-    sourceType: 'module'
-  }
+    sourceType: 'module',
+  },
 });
 var ruleTester = new RuleTester();
 ruleTester.run('always-require-default-export', rule, {
@@ -24,8 +24,17 @@ ruleTester.run('always-require-default-export', rule, {
       code: `export const func1 = () => {};function func2(){}; export const func3=()=>{}`,
       errors: [
         {
+          message: 'There should be a default export in this file'
+        }
+      ]
+    },
+    {
+      code: `// leading comment\nexport const func1 = () => {};`,
+      errors: [
+        {
           message: 'There should be a default export in this file',
-          type: 'Program'
+          line: 2,
+          column: 1
         }
       ]
     }

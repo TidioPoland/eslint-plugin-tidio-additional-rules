@@ -12,9 +12,11 @@ var rule = require('../../../lib/rules/eslint-plugin-disallow-literals-as-direct
   RuleTester = require('eslint').RuleTester;
 
 RuleTester.setDefaultConfig({
-  parserOptions: {
-    ecmaFeatures: {
-      jsx: true,
+  languageOptions: {
+    parserOptions: {
+      ecmaFeatures: {
+        jsx: true,
+      },
     },
   },
 });
@@ -40,7 +42,6 @@ ruleTester.run(
           {
             message:
               'Unexpected literal used as direct child of JSXElement - Foo',
-            type: 'JSXText',
           },
         ],
       },
@@ -50,7 +51,6 @@ ruleTester.run(
           {
             message:
               'Unexpected literal used as direct child of JSXElement - Foo Bar Baz',
-            type: 'JSXText',
           },
         ],
       },
@@ -60,7 +60,6 @@ ruleTester.run(
           {
             message:
               'Unexpected literal used as direct child of JSXElement - Foo Bar Baz!',
-            type: 'JSXText',
           },
         ],
       },
@@ -70,7 +69,6 @@ ruleTester.run(
           {
             message:
               'Unexpected literal used as direct child of JSXElement - Foo Bar Baz! 2.0',
-            type: 'JSXText',
           },
         ],
       },

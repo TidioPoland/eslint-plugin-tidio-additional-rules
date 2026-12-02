@@ -15,10 +15,10 @@ var rule = require('../../../lib/rules/enum-members-should-be-uppercase'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parser: require.resolve('@typescript-eslint/parser'),
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
+    parser: require('@typescript-eslint/parser'),
   },
 });
 var ruleTester = new RuleTester();
@@ -35,7 +35,6 @@ ruleTester.run('enum-members-should-be-uppercase', rule, {
       errors: [
         {
           message: `Wrong enum member case "testname". It should be UPPERCASE.`,
-          type: 'TSEnumMember',
         },
       ],
     },
@@ -44,7 +43,6 @@ ruleTester.run('enum-members-should-be-uppercase', rule, {
       errors: [
         {
           message: `Wrong enum member case "second". It should be UPPERCASE.`,
-          type: 'TSEnumMember',
         },
       ],
     },
@@ -53,7 +51,6 @@ ruleTester.run('enum-members-should-be-uppercase', rule, {
       errors: [
         {
           message: `Wrong enum member case "TestName". It should be UPPERCASE.`,
-          type: 'TSEnumMember',
         },
       ],
     },

@@ -10,11 +10,11 @@ var rule = require('../../../lib/rules/no-dispatch-and-selectors-imports-from-re
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-    parser: require.resolve('@typescript-eslint/parser'),
-    parserOptions: {
-        ecmaVersion: 6,
-        sourceType: 'module',
-    },
+  languageOptions: {
+    ecmaVersion: 6,
+    sourceType: 'module',
+    parser: require('@typescript-eslint/parser'),
+  },
 });
 
 var ruleTester = new RuleTester();
@@ -43,8 +43,7 @@ ruleTester.run('no-dispatch-and-selectors-imports-from-redux', rule, {
             options: [{ module: 'webApp' }],
             errors: [
                 {
-                    message: "useSelector should not be used in webApp, use useAppSelector instead",
-                    type: "ImportDeclaration"
+                    message: "useSelector should not be used in webApp, use useAppSelector instead"
                 }
             ]
         },
@@ -54,8 +53,7 @@ ruleTester.run('no-dispatch-and-selectors-imports-from-redux', rule, {
             options: [{ module: 'mobileApp' }],
             errors: [
                 {
-                    message: "useDispatch should not be used in mobileApp, use useAppDispatch instead",
-                    type: "ImportDeclaration"
+                    message: "useDispatch should not be used in mobileApp, use useAppDispatch instead"
                 }
             ]
         },
@@ -65,8 +63,7 @@ ruleTester.run('no-dispatch-and-selectors-imports-from-redux', rule, {
             options: [{ module: 'webApp' }],
             errors: [
                 {
-                    message: "useDispatch, useSelector should not be used in webApp, use useAppDispatch, useAppSelector instead",
-                    type: "ImportDeclaration"
+                    message: "useDispatch, useSelector should not be used in webApp, use useAppDispatch, useAppSelector instead"
                 }
             ]
         },

@@ -29,8 +29,7 @@ ruleTester.run('eslint-plugin-disallow-null-in-tenary-in-jsx', rule, {
       errors: [
         {
           message:
-            'Unnecessary null used in tenary expression. Use {variable && something} instead of {variable ? null : something}',
-          type: 'JSXExpressionContainer'
+            'Unnecessary null used in tenary expression. Use {variable && something} instead of {variable ? null : something}'
         }
       ]
     },
@@ -39,8 +38,7 @@ ruleTester.run('eslint-plugin-disallow-null-in-tenary-in-jsx', rule, {
       errors: [
         {
           message:
-            'Unnecessary null used in tenary expression. Use {variable && something} instead of {variable ? null : something}',
-          type: 'JSXExpressionContainer'
+            'Unnecessary null used in tenary expression. Use {variable && something} instead of {variable ? null : something}'
         }
       ]
     },
@@ -49,8 +47,7 @@ ruleTester.run('eslint-plugin-disallow-null-in-tenary-in-jsx', rule, {
       errors: [
         {
           message:
-            'Unnecessary null used in tenary expression. Use {variable && something} instead of {variable ? null : something}',
-          type: 'JSXExpressionContainer'
+            'Unnecessary null used in tenary expression. Use {variable && something} instead of {variable ? null : something}'
         }
       ]
     }

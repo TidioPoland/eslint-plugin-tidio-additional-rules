@@ -10,11 +10,13 @@ var rule = require('../../../lib/rules/require-proper-argument-of-trans'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
-    ecmaFeatures: {
-      jsx: true,
+    parserOptions: {
+      ecmaFeatures: {
+        jsx: true,
+      },
     },
   },
 });
@@ -27,7 +29,6 @@ ruleTester.run('require-proper-argument-of-trans', rule, {
       errors: [
         {
           message: 'Argument of trans should be string. Got TemplateLiteral.',
-          type: 'CallExpression',
         },
       ],
     },
@@ -36,7 +37,6 @@ ruleTester.run('require-proper-argument-of-trans', rule, {
       errors: [
         {
           message: 'Argument of trans should be string. Got Identifier.',
-          type: 'CallExpression',
         },
       ],
     },
@@ -45,7 +45,6 @@ ruleTester.run('require-proper-argument-of-trans', rule, {
       errors: [
         {
           message: 'Argument of trans should be string. Got Identifier.',
-          type: 'CallExpression',
         },
       ],
     },

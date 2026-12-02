@@ -28,8 +28,7 @@ ruleTester.run('return-no-semi', rule, {
       code: 'function foo() { return; }',
       errors: [
         {
-          message: 'Prefer using explicit return instead of return;',
-          type: 'ReturnStatement'
+          message: 'Prefer using explicit return instead of return;'
         }
       ]
     }

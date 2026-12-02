@@ -28,8 +28,7 @@ ruleTester.run("curly-no-single-line-without-braces-overwrite", rule, {
         {
             code: "if (a === 3) console.log('test');",
             errors: [{
-                message: "Missing braces after if statement, got ExpressionStatement",
-                type: "IfStatement"
+                message: "Missing braces after if statement, got ExpressionStatement"
             }]
         }
     ]

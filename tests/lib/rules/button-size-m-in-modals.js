@@ -12,11 +12,13 @@ var rule = require('../../../lib/rules/button-size-m-in-modals'),
 //------------------------------------------------------------------------------
 
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
-    ecmaFeatures: {
-      jsx: true,
+    parserOptions: {
+      ecmaFeatures: {
+        jsx: true,
+      },
     },
   },
 });

@@ -16,7 +16,10 @@ var rule = require('../../../lib/rules/should-return-rtk-state'),
 //------------------------------------------------------------------------------
 
 var ruleTester = new RuleTester({
-  parserOptions: { ecmaVersion: 2020, sourceType: 'module' },
+  languageOptions: {
+    ecmaVersion: 2020,
+    sourceType: 'module',
+  },
 });
 
 ruleTester.run('should-return-rtk-state', rule, {
@@ -68,7 +71,6 @@ ruleTester.run('should-return-rtk-state', rule, {
       errors: [
         {
           messageId: 'noStateAssignment',
-          type: 'AssignmentExpression',
         },
       ],
     },
@@ -88,7 +90,6 @@ ruleTester.run('should-return-rtk-state', rule, {
       errors: [
         {
           messageId: 'noStateAssignment',
-          type: 'AssignmentExpression',
         },
       ],
     },
@@ -108,7 +109,6 @@ ruleTester.run('should-return-rtk-state', rule, {
       errors: [
         {
           messageId: 'noStateAssignment',
-          type: 'AssignmentExpression',
         },
       ],
     },

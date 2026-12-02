@@ -10,10 +10,10 @@ var rule = require('../../../lib/rules/no-trans-in-tests'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parser: require.resolve('@typescript-eslint/parser'),
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
+    parser: require('@typescript-eslint/parser'),
   },
 });
 var ruleTester = new RuleTester();
@@ -40,7 +40,6 @@ ruleTester.run('no-trans-in-tests', rule, {
       errors: [
         {
           message: `Do not use trans in tests. Put the text directly.`,
-          type: 'CallExpression',
         },
       ],
     },

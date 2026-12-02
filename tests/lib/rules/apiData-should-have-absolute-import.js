@@ -14,10 +14,10 @@ var rule = require('../../../lib/rules/apiData-should-have-absolute-import'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
-    sourceType: 'module'
-  }
+    sourceType: 'module',
+  },
 });
 var ruleTester = new RuleTester();
 ruleTester.run('apiData-should-have-absolute-import', rule, {
@@ -33,8 +33,7 @@ ruleTester.run('apiData-should-have-absolute-import', rule, {
       code: `import apiData from '../apiData';`,
       errors: [
         {
-          message: 'apiData module import should be absolute',
-          type: 'ImportDeclaration'
+          message: 'apiData module import should be absolute'
         }
       ]
     },
@@ -42,8 +41,7 @@ ruleTester.run('apiData-should-have-absolute-import', rule, {
       code: `import apiData, { someimport } from '../apiData';`,
       errors: [
         {
-          message: 'apiData module import should be absolute',
-          type: 'ImportDeclaration'
+          message: 'apiData module import should be absolute'
         }
       ]
     },
@@ -51,8 +49,7 @@ ruleTester.run('apiData-should-have-absolute-import', rule, {
       code: `import { someimport } from '../apiData';`,
       errors: [
         {
-          message: 'apiData module import should be absolute',
-          type: 'ImportDeclaration'
+          message: 'apiData module import should be absolute'
         }
       ]
     },
@@ -60,8 +57,7 @@ ruleTester.run('apiData-should-have-absolute-import', rule, {
       code: `import apiData from '../../../../apiData';`,
       errors: [
         {
-          message: 'apiData module import should be absolute',
-          type: 'ImportDeclaration'
+          message: 'apiData module import should be absolute'
         }
       ]
     },
@@ -69,8 +65,7 @@ ruleTester.run('apiData-should-have-absolute-import', rule, {
       code: `import apiData from '../../../../models/apiData';`,
       errors: [
         {
-          message: 'apiData module import should be absolute',
-          type: 'ImportDeclaration'
+          message: 'apiData module import should be absolute'
         }
       ]
     }

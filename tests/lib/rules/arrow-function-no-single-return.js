@@ -17,10 +17,10 @@ var rule = require("../../../lib/rules/arrow-function-no-single-return"),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-    parserOptions: {
-        ecmaVersion: 6,
-        sourceType: "module"
-    }
+  languageOptions: {
+    ecmaVersion: 6,
+    sourceType: 'module',
+  },
 });
 var ruleTester = new RuleTester();
 ruleTester.run('arrow-function-no-single-return', rule, {
@@ -34,8 +34,7 @@ ruleTester.run('arrow-function-no-single-return', rule, {
       code: 'variable.map(iterator => { return iterator; });',
       errors: [
         {
-          message: 'Unexpected single return in arrow function body',
-          type: 'ArrowFunctionExpression'
+          message: 'Unexpected single return in arrow function body'
         }
       ]
     }

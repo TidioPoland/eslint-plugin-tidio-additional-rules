@@ -12,12 +12,14 @@ var rule = require('../../../lib/rules/no-use-navigate-import-from-react-router-
 //------------------------------------------------------------------------------
 
 RuleTester.setDefaultConfig({
-  parser: require.resolve('@typescript-eslint/parser'),
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
-    ecmaFeatures: {
-      jsx: true,
+    parser: require('@typescript-eslint/parser'),
+    parserOptions: {
+      ecmaFeatures: {
+        jsx: true,
+      },
     },
   },
 });
@@ -63,7 +65,6 @@ ruleTester.run('no-use-navigate-import-from-react-router-dom', rule, {
       errors: [
         {
           messageId: 'useStableNavigate',
-          type: 'ImportSpecifier',
         },
       ],
     },
@@ -74,7 +75,6 @@ ruleTester.run('no-use-navigate-import-from-react-router-dom', rule, {
       errors: [
         {
           messageId: 'useStableNavigate',
-          type: 'ImportSpecifier',
         },
       ],
     },
@@ -84,7 +84,6 @@ ruleTester.run('no-use-navigate-import-from-react-router-dom', rule, {
       errors: [
         {
           messageId: 'useStableNavigate',
-          type: 'ImportSpecifier',
         },
       ],
     },
@@ -94,7 +93,6 @@ ruleTester.run('no-use-navigate-import-from-react-router-dom', rule, {
       errors: [
         {
           messageId: 'useStableNavigate',
-          type: 'ImportSpecifier',
         },
       ],
     },

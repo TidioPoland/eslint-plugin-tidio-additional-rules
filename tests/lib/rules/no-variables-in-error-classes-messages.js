@@ -16,10 +16,10 @@ var rule = require('../../../lib/rules/no-variables-in-error-classes-messages'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-    parserOptions: {
-        ecmaVersion: 6,
-        sourceType: "module"
-    }
+  languageOptions: {
+    ecmaVersion: 6,
+    sourceType: 'module',
+  },
 });
 var ruleTester = new RuleTester();
 ruleTester.run('no-variables-in-error-classes-messages', rule, {
@@ -29,8 +29,7 @@ ruleTester.run('no-variables-in-error-classes-messages', rule, {
             code:  `new TestError("BYCZQ" + hello);`,
             errors: [
                 {
-                    message: 'Variables shouldn\'t be used in error message.',
-                    type: 'NewExpression'
+                    message: 'Variables shouldn\'t be used in error message.'
                 }
             ]
         },
@@ -38,8 +37,7 @@ ruleTester.run('no-variables-in-error-classes-messages', rule, {
             code: `new TestError(\`BYCZQ \${elo}\`);`,
             errors: [
                 {
-                    message: 'Variables shouldn\'t be used in error message.',
-                    type: 'NewExpression'
+                    message: 'Variables shouldn\'t be used in error message.'
                 }
             ]
         }

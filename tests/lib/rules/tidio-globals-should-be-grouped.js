@@ -15,10 +15,10 @@ var rule = require('../../../lib/rules/tidio-globals-should-be-grouped'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
-    sourceType: 'module'
-  }
+    sourceType: 'module',
+  },
 });
 var ruleTester = new RuleTester();
 ruleTester.run('tidio-globals-should-be-grouped', rule, {
@@ -64,7 +64,6 @@ ruleTester.run('tidio-globals-should-be-grouped', rule, {
         {
           message:
             "'design' import should occur after 'store/visitors/selectors'",
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -76,7 +75,6 @@ ruleTester.run('tidio-globals-should-be-grouped', rule, {
         {
           message:
             "'store/operators/selectors' import should occur after 'store/visitors/selectors'",
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -94,22 +92,18 @@ ruleTester.run('tidio-globals-should-be-grouped', rule, {
       errors: [
         {
           message: "'store' import should occur after 'store/visitors/actions'",
-          type: 'ImportDeclaration',
         },
         {
           message:
             "'store/typings/immutableExtensions' import should occur after 'store/visitors/actions'",
-          type: 'ImportDeclaration',
         },
         {
           message:
             "'store/operators/selectors' import should occur after 'store/visitors/actions'",
-          type: 'ImportDeclaration',
         },
         {
           message:
             "'store/operators/actions' import should occur after 'store/visitors/actions'",
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -120,7 +114,6 @@ ruleTester.run('tidio-globals-should-be-grouped', rule, {
       errors: [
         {
           message: "'store' import should occur after 'store/typings/two'",
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -140,7 +133,6 @@ ruleTester.run('tidio-globals-should-be-grouped', rule, {
       errors: [
         {
           message: "'design' import should occur after 'utils/date'",
-          type: 'ImportDeclaration',
         },
       ],
     },

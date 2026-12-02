@@ -14,10 +14,10 @@ var rule = require('../../../lib/rules/track-should-have-absolute-import'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
-    sourceType: 'module'
-  }
+    sourceType: 'module',
+  },
 });
 var ruleTester = new RuleTester();
 ruleTester.run('track-should-have-absolute-import', rule, {
@@ -35,8 +35,7 @@ ruleTester.run('track-should-have-absolute-import', rule, {
       code: `import track from '../track';`,
       errors: [
         {
-          message: 'track module import should be absolute',
-          type: 'ImportDeclaration'
+          message: 'track module import should be absolute'
         }
       ]
     },
@@ -44,8 +43,7 @@ ruleTester.run('track-should-have-absolute-import', rule, {
       code: `import track, { doesTracklationExist } from '../track';`,
       errors: [
         {
-          message: 'track module import should be absolute',
-          type: 'ImportDeclaration'
+          message: 'track module import should be absolute'
         }
       ]
     },
@@ -53,8 +51,7 @@ ruleTester.run('track-should-have-absolute-import', rule, {
       code: `import { doesTracklationExist } from '../track';`,
       errors: [
         {
-          message: 'track module import should be absolute',
-          type: 'ImportDeclaration'
+          message: 'track module import should be absolute'
         }
       ]
     },
@@ -62,8 +59,7 @@ ruleTester.run('track-should-have-absolute-import', rule, {
       code: `import track from '../../../../track';`,
       errors: [
         {
-          message: 'track module import should be absolute',
-          type: 'ImportDeclaration'
+          message: 'track module import should be absolute'
         }
       ]
     },
@@ -71,8 +67,7 @@ ruleTester.run('track-should-have-absolute-import', rule, {
       code: `import track from '../../../../models/track';`,
       errors: [
         {
-          message: 'track module import should be absolute',
-          type: 'ImportDeclaration'
+          message: 'track module import should be absolute'
         }
       ]
     }

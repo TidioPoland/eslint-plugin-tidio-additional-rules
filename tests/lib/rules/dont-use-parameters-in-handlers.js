@@ -10,10 +10,10 @@ var rule = require('../../../lib/rules/dont-use-parameters-in-handlers'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parser: require.resolve('@typescript-eslint/parser'),
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
+    parser: require('@typescript-eslint/parser'),
   },
 });
 var ruleTester = new RuleTester();
@@ -63,7 +63,6 @@ export const botsNodesResponse = (mock = response): void => {
       errors: [
         {
           message: `Do not use parameters in handlers.`,
-          type: 'ArrowFunctionExpression',
         },
       ],
     },
@@ -82,7 +81,6 @@ export const botsNodesResponse = (mock): void => {
       errors: [
         {
           message: `Do not use parameters in handlers.`,
-          type: 'ArrowFunctionExpression',
         },
       ],
     },
@@ -100,7 +98,6 @@ fetchMock.mock(
       errors: [
         {
           message: `Do not use parameters in handlers.`,
-          type: 'ArrowFunctionExpression',
         },
       ],
     },
@@ -119,7 +116,6 @@ fetchMock.mock(
       errors: [
         {
           message: `Do not use parameters in handlers.`,
-          type: 'ArrowFunctionExpression',
         },
       ],
     },

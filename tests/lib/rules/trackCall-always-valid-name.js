@@ -10,7 +10,7 @@ var rule = require('../../../lib/rules/trackCall-always-valid-name'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
   },
@@ -26,7 +26,6 @@ ruleTester.run('trackCall-always-valid-name', rule, {
         {
           message:
             'trackCall should always be imported as trackCall. Currently it is "track"',
-          type: 'ImportDeclaration',
         },
       ],
     },

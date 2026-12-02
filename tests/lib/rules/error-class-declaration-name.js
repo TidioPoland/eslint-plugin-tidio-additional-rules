@@ -16,10 +16,10 @@ var rule = require('../../../lib/rules/error-class-declaration-name'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-    parserOptions: {
-        ecmaVersion: 6,
-        sourceType: "module"
-    }
+  languageOptions: {
+    ecmaVersion: 6,
+    sourceType: 'module',
+  },
 });
 var ruleTester = new RuleTester();
 ruleTester.run('error-class-declaration-name', rule, {
@@ -29,8 +29,7 @@ ruleTester.run('error-class-declaration-name', rule, {
             code:  `class Test extends Error {}`,
             errors: [
                 {
-                    message: 'Class that extends Error should have "Error" in class name.',
-                    type: 'ClassDeclaration'
+                    message: 'Class that extends Error should have "Error" in class name.'
                 }
             ]
         },

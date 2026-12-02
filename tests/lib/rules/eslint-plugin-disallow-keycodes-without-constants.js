@@ -34,8 +34,7 @@ ruleTester.run("eslint-plugin-disallow-keycodes-without-constants", rule, {
             code: "abc.which === 13",
             errors: [
                 {
-                    message: "Unexpected key code usage without a constant variable (13)",
-                    type: "BinaryExpression"
+                    message: "Unexpected key code usage without a constant variable (13)"
                 }
             ]
         },
@@ -43,8 +42,7 @@ ruleTester.run("eslint-plugin-disallow-keycodes-without-constants", rule, {
             code: "abc.keyCode === 90",
             errors: [
                 {
-                    message: "Unexpected key code usage without a constant variable (90)",
-                    type: "BinaryExpression"
+                    message: "Unexpected key code usage without a constant variable (90)"
                 }
             ]
         },
@@ -53,8 +51,7 @@ ruleTester.run("eslint-plugin-disallow-keycodes-without-constants", rule, {
             errors: [
                 {
                     message:
-                        "Unexpected key code usage without a constant variable written in uppercase (lowercasename)",
-                    type: "BinaryExpression"
+                        "Unexpected key code usage without a constant variable written in uppercase (lowercasename)"
                 }
             ]
         },
@@ -62,8 +59,7 @@ ruleTester.run("eslint-plugin-disallow-keycodes-without-constants", rule, {
             code: "e.which === 13",
             errors: [
                 {
-                    message: "Unexpected key code usage without a constant variable (13)",
-                    type: "BinaryExpression"
+                    message: "Unexpected key code usage without a constant variable (13)"
                 }
             ]
         }

@@ -33,8 +33,7 @@ ruleTester.run("imports-order-for-media-files", rule, {
             errors: [
                 {
                     message:
-                        'Media files should be imported after js files, libraries and less files - "./image.jpg"',
-                    type: 'ImportDeclaration'
+                        'Media files should be imported after js files, libraries and less files - "./image.jpg"'
                 }
             ]
         },
@@ -44,8 +43,7 @@ ruleTester.run("imports-order-for-media-files", rule, {
             errors: [
                 {
                     message:
-                        'Media files should be imported after js files, libraries and less files - "./image.png"',
-                    type: 'ImportDeclaration'
+                        'Media files should be imported after js files, libraries and less files - "./image.png"'
                 }
             ]
         },
@@ -55,8 +53,7 @@ ruleTester.run("imports-order-for-media-files", rule, {
             errors: [
                 {
                     message:
-                        'Media files should be imported after js files, libraries and less files - "./image.png"',
-                    type: 'ImportDeclaration'
+                        'Media files should be imported after js files, libraries and less files - "./image.png"'
                 }
             ]
         },
@@ -66,8 +63,7 @@ ruleTester.run("imports-order-for-media-files", rule, {
             errors: [
                 {
                     message:
-                        'Media files should be imported after js files, libraries and less files - "./image.png"',
-                    type: 'ImportDeclaration'
+                        'Media files should be imported after js files, libraries and less files - "./image.png"'
                 }
             ]
         },
@@ -77,8 +73,7 @@ ruleTester.run("imports-order-for-media-files", rule, {
             errors: [
                 {
                     message:
-                        'Media files should be imported after js files, libraries and less files - "./image.jpeg"',
-                    type: 'ImportDeclaration'
+                        'Media files should be imported after js files, libraries and less files - "./image.jpeg"'
                 }
             ]
         },
@@ -88,8 +83,7 @@ ruleTester.run("imports-order-for-media-files", rule, {
             errors: [
                 {
                     message:
-                        'Media files should be imported after js files, libraries and less files - "./test.mp4"',
-                    type: 'ImportDeclaration'
+                        'Media files should be imported after js files, libraries and less files - "./test.mp4"'
                 }
             ]
         },
@@ -99,8 +93,7 @@ ruleTester.run("imports-order-for-media-files", rule, {
             errors: [
                 {
                     message:
-                        'Media files should be imported after js files, libraries and less files - "./test.png"',
-                    type: 'ImportDeclaration'
+                        'Media files should be imported after js files, libraries and less files - "./test.png"'
                 }
             ]
         }

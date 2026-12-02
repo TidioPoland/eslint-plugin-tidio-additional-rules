@@ -10,10 +10,10 @@ var rule = require('../../../lib/rules/mobileApp-webApp-use-own-lang'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parser: require.resolve('@typescript-eslint/parser'),
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
+    parser: require('@typescript-eslint/parser'),
   },
 });
 
@@ -50,7 +50,6 @@ ruleTester.run('mobileApp-webApp-use-own-lang', rule, {
         {
           message:
             "trans in webApp should always be imported from 'lang' instead of from 'utils/lang'",
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -62,7 +61,6 @@ ruleTester.run('mobileApp-webApp-use-own-lang', rule, {
         {
           message:
             "trans in mobileApp should always be imported from 'lang' instead of from 'utils/lang'",
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -74,7 +72,6 @@ ruleTester.run('mobileApp-webApp-use-own-lang', rule, {
         {
           message:
             "trans in webApp should always be imported from 'lang' instead of from 'store/lang'",
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -86,7 +83,6 @@ ruleTester.run('mobileApp-webApp-use-own-lang', rule, {
         {
           message:
             "trans in webApp should always be imported from 'lang' instead of from '../loginPage/lang'",
-          type: 'ImportDeclaration',
         },
       ],
     },
