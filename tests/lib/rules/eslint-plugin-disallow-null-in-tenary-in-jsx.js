@@ -15,7 +15,15 @@ var rule = require('../../../lib/rules/eslint-plugin-disallow-null-in-tenary-in-
 // Tests
 //------------------------------------------------------------------------------
 
-var ruleTester = new RuleTester();
+var ruleTester = new RuleTester({
+  languageOptions: {
+    parserOptions: {
+      ecmaFeatures: {
+        jsx: true,
+      },
+    },
+  },
+});
 ruleTester.run('eslint-plugin-disallow-null-in-tenary-in-jsx', rule, {
   valid: [
     '<Text>{isDisabled && <View />}</Text>',
