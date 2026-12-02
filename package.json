@@ -1,6 +1,6 @@
 {
   "name": "@tidio/eslint-plugin-rules",
-  "version": "3.10.0",
+  "version": "3.10.1",
   "description": "Additional eslint rules used in Tidio",
   "keywords": [
     "eslint",

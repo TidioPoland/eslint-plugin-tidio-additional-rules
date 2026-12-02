@@ -91,5 +91,21 @@ export default ExampleComponent;`,
         },
       ],
     },
+    {
+      code: `const ExampleComponent = () => {
+  const Nested = () => <div />;
+  const exampleFunction = () => {};
+
+  return <ExampleComponent2 propFunction={exampleFunction}>test</ExampleComponent2>;
+};
+
+export default ExampleComponent;`,
+      errors: [
+        {
+          message: 'Always pass memoized functions to components',
+          line: 5,
+        },
+      ],
+    },
   ],
 });
