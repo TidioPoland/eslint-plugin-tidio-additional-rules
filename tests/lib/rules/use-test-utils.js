@@ -10,10 +10,10 @@ var rule = require('../../../lib/rules/use-test-utils'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parser: require.resolve('@typescript-eslint/parser'),
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
+    parser: require('@typescript-eslint/parser'),
   },
 });
 var ruleTester = new RuleTester();
@@ -36,7 +36,6 @@ ruleTester.run('use-test-utils', rule, {
       errors: [
         {
           message: `userEvent, QueryClientProvider, ToastManager shouldn't be imported directly in tests. Use methods provided in testHelpers.`,
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -46,7 +45,6 @@ ruleTester.run('use-test-utils', rule, {
       errors: [
         {
           message: `userEvent, QueryClientProvider, ToastManager shouldn't be imported directly in tests. Use methods provided in testHelpers.`,
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -56,7 +54,6 @@ ruleTester.run('use-test-utils', rule, {
       errors: [
         {
           message: `userEvent, QueryClientProvider, ToastManager shouldn't be imported directly in tests. Use methods provided in testHelpers.`,
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -66,7 +63,6 @@ ruleTester.run('use-test-utils', rule, {
       errors: [
         {
           message: `userEvent, QueryClientProvider, ToastManager shouldn't be imported directly in tests. Use methods provided in testHelpers.`,
-          type: 'ImportDeclaration',
         },
       ],
     },

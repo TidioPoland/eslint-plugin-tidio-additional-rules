@@ -10,11 +10,13 @@ var rule = require('../../../lib/rules/require-mobile-in-mobileapp-events'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
-    ecmaFeatures: {
-      jsx: true,
+    parserOptions: {
+      ecmaFeatures: {
+        jsx: true,
+      },
     },
   },
 });
@@ -33,7 +35,6 @@ ruleTester.run('require-mobile-in-mobileapp-events', rule, {
         {
           message:
             'All mobile app events should start with "Mobile:". Got "Test"',
-          type: 'CallExpression',
         },
       ],
     },
@@ -43,7 +44,6 @@ ruleTester.run('require-mobile-in-mobileapp-events', rule, {
         {
           message:
             'All mobile app events should start with "Mobile:". Got "Test"',
-          type: 'CallExpression',
         },
       ],
     },

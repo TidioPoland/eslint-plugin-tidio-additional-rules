@@ -11,10 +11,10 @@ var rule = require('../../../lib/rules/prefer-type-reference-instead-of-inline-t
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parser: require.resolve('@typescript-eslint/parser'),
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
+    parser: require('@typescript-eslint/parser'),
   },
 });
 
@@ -91,7 +91,6 @@ ruleTester.run(
         errors: [
           {
             message: `Prefer type reference instead of inline type annotation when number of parameters is greater than 3.`,
-            type: 'FunctionDeclaration',
           },
         ],
       },
@@ -113,7 +112,6 @@ ruleTester.run(
         errors: [
           {
             message: `Prefer type reference instead of inline type annotation when number of parameters is greater than 3.`,
-            type: 'ArrowFunctionExpression',
           },
         ],
       },

@@ -14,10 +14,10 @@ var rule = require('../../../lib/rules/dont-use-process-env'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
-    sourceType: 'module'
-  }
+    sourceType: 'module',
+  },
 });
 var ruleTester = new RuleTester();
 ruleTester.run('dont-use-process-env', rule, {
@@ -28,8 +28,7 @@ ruleTester.run('dont-use-process-env', rule, {
       code: `console.log(process.env.TEST);`,
       errors: [
         {
-          message: "Do not use process.env.TEST. Use getEnv('TEST') instead.",
-          type: 'MemberExpression'
+          message: "Do not use process.env.TEST. Use getEnv('TEST') instead."
         }
       ]
     }

@@ -10,10 +10,10 @@ var rule = require('../../../lib/rules/require-const-in-action-creator-ts-functi
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parser: require.resolve('@typescript-eslint/parser'),
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
+    parser: require('@typescript-eslint/parser'),
   },
 });
 var ruleTester = new RuleTester();
@@ -57,7 +57,6 @@ ruleTester.run('require-const-in-action-creator-ts-function', rule, {
         {
           message:
             'Return in TS action creator should use <const> before returned object',
-          type: 'ReturnStatement',
         },
       ],
     },

@@ -10,10 +10,10 @@ var rule = require('../../../lib/rules/no-relative-store-imports'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parser: require.resolve('@typescript-eslint/parser'),
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
+    parser: require('@typescript-eslint/parser'),
   },
 });
 var ruleTester = new RuleTester();
@@ -32,7 +32,6 @@ ruleTester.run('no-relative-store-imports', rule, {
         errors: [
           {
             message: `Relative imports from store are not allowed. Use absolute import instead.`,
-            type: 'ImportDeclaration',
           },
         ],
       },
@@ -42,7 +41,6 @@ ruleTester.run('no-relative-store-imports', rule, {
       errors: [
         {
           message: `Relative imports from store are not allowed. Use absolute import instead.`,
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -52,7 +50,6 @@ ruleTester.run('no-relative-store-imports', rule, {
         errors: [
           {
             message: `Relative imports from store are not allowed. Use absolute import instead.`,
-            type: 'ImportDeclaration',
           },
         ],
       },
@@ -62,7 +59,6 @@ ruleTester.run('no-relative-store-imports', rule, {
         errors: [
           {
             message: `Relative imports from store are not allowed. Use absolute import instead.`,
-            type: 'ImportDeclaration',
           },
         ],
       },

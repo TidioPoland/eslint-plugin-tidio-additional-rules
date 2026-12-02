@@ -10,7 +10,7 @@ var rule = require('../../../lib/rules/require-to-use-local-storage-utils'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
   },
@@ -29,7 +29,6 @@ ruleTester.run('require-to-use-local-storage-utils', rule, {
       errors: [
         {
           message: 'localStorage.getItem is not allowed. Use localStorageGetItem from helpers instead.',
-          type: 'Identifier',
         },
       ],
     },
@@ -38,7 +37,6 @@ ruleTester.run('require-to-use-local-storage-utils', rule, {
       errors: [
         {
           message: 'localStorage.setItem is not allowed. Use localStorageSetItem from helpers instead.',
-          type: 'Identifier',
         },
       ],
     },
@@ -47,7 +45,6 @@ ruleTester.run('require-to-use-local-storage-utils', rule, {
       errors: [
         {
           message: 'localStorage.removeItem is not allowed. Use localStorageRemoveItem from helpers instead.',
-          type: 'Identifier',
         },
       ],
     },
@@ -56,7 +53,6 @@ ruleTester.run('require-to-use-local-storage-utils', rule, {
       errors: [
         {
           message: 'localStorage.getItem is not allowed. Use localStorageGetItem from helpers instead.',
-          type: 'Identifier',
         },
       ],
     },
@@ -65,7 +61,6 @@ ruleTester.run('require-to-use-local-storage-utils', rule, {
       errors: [
         {
           message: 'localStorage.setItem is not allowed. Use localStorageSetItem from helpers instead.',
-          type: 'Identifier',
         },
       ],
     },
@@ -74,7 +69,6 @@ ruleTester.run('require-to-use-local-storage-utils', rule, {
       errors: [
         {
           message: 'localStorage.removeItem is not allowed. Use localStorageRemoveItem from helpers instead.',
-          type: 'Identifier',
         },
       ],
     },

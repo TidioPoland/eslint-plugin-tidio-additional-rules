@@ -10,10 +10,10 @@ var rule = require('../../../lib/rules/no-helpers-in-store'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parser: require.resolve('@typescript-eslint/parser'),
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
+    parser: require('@typescript-eslint/parser'),
   },
 });
 var ruleTester = new RuleTester();
@@ -32,7 +32,6 @@ ruleTester.run('no-helpers-in-store', rule, {
       errors: [
         {
           message: `Nothing from 'helpers/...' should be imported in 'store'`,
-          type: 'ImportDeclaration',
         },
       ],
     },

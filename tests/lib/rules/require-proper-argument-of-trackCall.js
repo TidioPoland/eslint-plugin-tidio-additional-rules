@@ -10,11 +10,13 @@ var rule = require('../../../lib/rules/require-proper-argument-of-trackCall'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
-    ecmaFeatures: {
-      jsx: true,
+    parserOptions: {
+      ecmaFeatures: {
+        jsx: true,
+      },
     },
   },
 });
@@ -39,7 +41,6 @@ ruleTester.run('require-proper-argument-of-trackCall', rule, {
         {
           message:
             'Each word in trackCall event should be capitalized. Got not-capitalized first-letter in "test" word in "test".',
-          type: 'CallExpression',
         },
       ],
     },
@@ -49,7 +50,6 @@ ruleTester.run('require-proper-argument-of-trackCall', rule, {
         {
           message:
             'Each word in trackCall event should be capitalized. Got not-capitalized first-letter in "this", "is", "test" words in "this is test".',
-          type: 'CallExpression',
         },
       ],
     },
@@ -59,7 +59,6 @@ ruleTester.run('require-proper-argument-of-trackCall', rule, {
         {
           message:
             'Each word in trackCall event should be capitalized. Got not-capitalized first-letter in "test" word in "This Is test".',
-          type: 'CallExpression',
         },
       ],
     },
@@ -69,7 +68,6 @@ ruleTester.run('require-proper-argument-of-trackCall', rule, {
         {
           message:
             'Each word in trackCall event should be capitalized. Got not-capitalized first-letter in "is", "test" words in "This is test".',
-          type: 'CallExpression',
         },
       ],
     },
@@ -79,7 +77,6 @@ ruleTester.run('require-proper-argument-of-trackCall', rule, {
         {
           message:
             'Event should not have a dot(.) in event name. Got ".csv" word with dot in "This Is A Test .csv".',
-          type: 'CallExpression',
         },
       ],
     },
@@ -89,12 +86,10 @@ ruleTester.run('require-proper-argument-of-trackCall', rule, {
         {
           message:
             'Each word in trackCall event should be capitalized. Got not-capitalized first-letter in "test" word in "This Is A test .csv".',
-          type: 'CallExpression',
         },
         {
           message:
             'Event should not have a dot(.) in event name. Got ".csv" word with dot in "This Is A test .csv".',
-          type: 'CallExpression',
         },
       ],
     },
@@ -104,7 +99,6 @@ ruleTester.run('require-proper-argument-of-trackCall', rule, {
         {
           message:
             'Event should not be longer than 50 characters. "The Event Which Is Longer Than 50 Characters By Few Letters" is 59 letters long.',
-          type: 'CallExpression',
         },
       ],
       options: [

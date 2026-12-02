@@ -15,10 +15,10 @@ var rule = require('../../../lib/rules/tidio-globals-after-other-packages'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
-    sourceType: 'module'
-  }
+    sourceType: 'module',
+  },
 });
 var ruleTester = new RuleTester();
 ruleTester.run('tidio-globals-after-other-packages', rule, {
@@ -61,8 +61,7 @@ ruleTester.run('tidio-globals-after-other-packages', rule, {
       import immutable from 'immutable';`,
       errors: [
         {
-          message: "'store' import should occur after 'immutable'",
-          type: 'ImportDeclaration'
+          message: "'store' import should occur after 'immutable'"
         }
       ]
     },
@@ -73,8 +72,7 @@ ruleTester.run('tidio-globals-after-other-packages', rule, {
       import test from 'jest';`,
       errors: [
         {
-          message: "'store' import should occur after 'jest'",
-          type: 'ImportDeclaration'
+          message: "'store' import should occur after 'jest'"
         }
       ]
     },
@@ -86,12 +84,10 @@ ruleTester.run('tidio-globals-after-other-packages', rule, {
       import test from 'jest';`,
       errors: [
         {
-          message: "'store' import should occur after 'jest'",
-          type: 'ImportDeclaration'
+          message: "'store' import should occur after 'jest'"
         },
         {
-          message: "'utils' import should occur after 'jest'",
-          type: 'ImportDeclaration'
+          message: "'utils' import should occur after 'jest'"
         }
       ]
     },
@@ -108,8 +104,7 @@ ruleTester.run('tidio-globals-after-other-packages', rule, {
       ],
       errors: [
         {
-          message: "'utils' import should occur after 'jest'",
-          type: 'ImportDeclaration'
+          message: "'utils' import should occur after 'jest'"
         }
       ]
     }

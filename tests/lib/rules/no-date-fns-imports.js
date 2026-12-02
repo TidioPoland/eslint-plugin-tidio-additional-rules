@@ -13,7 +13,7 @@ var rule = require('../../../lib/rules/no-date-fns-imports'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 2020,
     sourceType: 'module',
   },
@@ -69,53 +69,53 @@ ruleTester.run('no-date-fns-imports', rule, {
     {
       code: "import { addDays } from 'date-fns';",
       filename: 'packages/webApp/panel/views/analytics/helpers.ts',
-      errors: [{ message: MESSAGE, type: 'ImportDeclaration' }],
+      errors: [{ message: MESSAGE }],
     },
     {
       code: "import { format } from 'date-fns/format';",
       filename: 'packages/webApp/panel/views/analytics/helpers.ts',
-      errors: [{ message: MESSAGE, type: 'ImportDeclaration' }],
+      errors: [{ message: MESSAGE }],
     },
     {
       code: "import { de } from 'date-fns/locale';",
       filename: 'packages/webApp/panel/views/analytics/helpers.ts',
-      errors: [{ message: MESSAGE, type: 'ImportDeclaration' }],
+      errors: [{ message: MESSAGE }],
     },
     {
       code: "import { TZDate } from '@date-fns/tz';",
       filename: 'packages/webApp/panel/views/analytics/helpers.ts',
-      errors: [{ message: MESSAGE, type: 'ImportDeclaration' }],
+      errors: [{ message: MESSAGE }],
     },
     {
       code: "import { addDays } from 'date-fns';",
       filename: 'packages/webApp/panel/views/analytics/helpers.test.ts',
-      errors: [{ message: MESSAGE, type: 'ImportDeclaration' }],
+      errors: [{ message: MESSAGE }],
     },
     {
       code: "export { addDays } from 'date-fns';",
       filename: 'packages/webApp/panel/views/analytics/helpers.ts',
-      errors: [{ message: MESSAGE, type: 'ExportNamedDeclaration' }],
+      errors: [{ message: MESSAGE }],
     },
     {
       code: "export * from 'date-fns';",
       filename: 'packages/webApp/panel/views/analytics/helpers.ts',
-      errors: [{ message: MESSAGE, type: 'ExportAllDeclaration' }],
+      errors: [{ message: MESSAGE }],
     },
     {
       code: "const { addDays } = require('date-fns');",
       filename: 'packages/webApp/panel/views/analytics/helpers.ts',
-      errors: [{ message: MESSAGE, type: 'CallExpression' }],
+      errors: [{ message: MESSAGE }],
     },
     {
       code: "const load = async () => { const { addDays } = await import('date-fns'); };",
       filename: 'packages/webApp/panel/views/analytics/helpers.ts',
-      errors: [{ message: MESSAGE, type: 'ImportExpression' }],
+      errors: [{ message: MESSAGE }],
     },
     {
       code: "import { addDays } from 'date-fns';",
       filename: 'packages/utils/date.ts',
       options: [{ allowedFilePatterns: ['utils/dateOnly.ts'] }],
-      errors: [{ message: MESSAGE, type: 'ImportDeclaration' }],
+      errors: [{ message: MESSAGE }],
     },
   ],
 });

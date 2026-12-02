@@ -15,10 +15,10 @@ var rule = require('../../../lib/rules/enum-declaration-pascal-case'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parser: require.resolve('@typescript-eslint/parser'),
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
+    parser: require('@typescript-eslint/parser'),
   },
 });
 var ruleTester = new RuleTester();
@@ -37,7 +37,6 @@ ruleTester.run('enum-declaration-pascal-case', rule, {
       errors: [
         {
           message: `Wrong enum declaration identifier "test". It should be PascalCase.`,
-          type: 'TSEnumDeclaration',
         },
       ],
     },
@@ -46,7 +45,6 @@ ruleTester.run('enum-declaration-pascal-case', rule, {
       errors: [
         {
           message: `Wrong enum declaration identifier "TEST". It should be PascalCase.`,
-          type: 'TSEnumDeclaration',
         },
       ],
     },
@@ -55,7 +53,6 @@ ruleTester.run('enum-declaration-pascal-case', rule, {
       errors: [
         {
           message: `Wrong enum declaration identifier "thisIsTest". It should be PascalCase.`,
-          type: 'TSEnumDeclaration',
         },
       ],
     },

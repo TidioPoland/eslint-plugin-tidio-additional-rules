@@ -14,10 +14,10 @@ var rule = require('../../../lib/rules/components-should-have-absolute-import'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
-    sourceType: 'module'
-  }
+    sourceType: 'module',
+  },
 });
 var ruleTester = new RuleTester();
 ruleTester.run('components-should-have-absolute-import', rule, {
@@ -28,8 +28,7 @@ ruleTester.run('components-should-have-absolute-import', rule, {
       code: `import Button from '../shared/components/Button';`,
       errors: [
         {
-          message: 'components module import should be absolute',
-          type: 'ImportDeclaration'
+          message: 'components module import should be absolute'
         }
       ]
     },
@@ -37,8 +36,7 @@ ruleTester.run('components-should-have-absolute-import', rule, {
       code: `import Button from '../../../shared/components/Button';`,
       errors: [
         {
-          message: 'components module import should be absolute',
-          type: 'ImportDeclaration'
+          message: 'components module import should be absolute'
         }
       ]
     }

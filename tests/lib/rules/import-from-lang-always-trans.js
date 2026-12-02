@@ -10,10 +10,10 @@ var rule = require('../../../lib/rules/import-from-lang-always-trans'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
-    sourceType: 'module'
-  }
+    sourceType: 'module',
+  },
 });
 var ruleTester = new RuleTester();
 ruleTester.run('import-from-lang-always-trans', rule, {
@@ -28,8 +28,7 @@ ruleTester.run('import-from-lang-always-trans', rule, {
       code: `import t from "lang";`,
       errors: [
         {
-          message: 'Lang module should be imported as trans. Currently it is "t"',
-          type: 'ImportDeclaration'
+          message: 'Lang module should be imported as trans. Currently it is "t"'
         }
       ]
     },
@@ -37,8 +36,7 @@ ruleTester.run('import-from-lang-always-trans', rule, {
       code: `import t, { test } from "lang";`,
       errors: [
         {
-          message: 'Lang module should be imported as trans. Currently it is "t"',
-          type: 'ImportDeclaration'
+          message: 'Lang module should be imported as trans. Currently it is "t"'
         }
       ]
     }

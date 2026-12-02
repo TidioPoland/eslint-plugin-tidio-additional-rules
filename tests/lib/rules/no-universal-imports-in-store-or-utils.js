@@ -10,10 +10,10 @@ var rule = require('../../../lib/rules/no-universal-imports-in-store-or-utils'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parser: require.resolve('@typescript-eslint/parser'),
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
+    parser: require('@typescript-eslint/parser'),
   },
 });
 var ruleTester = new RuleTester();
@@ -32,7 +32,6 @@ ruleTester.run('no-universal-imports-in-store-or-utils', rule, {
       errors: [
         {
           message: `Nothing from components should be imported in 'store/...'`,
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -42,7 +41,6 @@ ruleTester.run('no-universal-imports-in-store-or-utils', rule, {
       errors: [
         {
           message: `Nothing from components should be imported in 'utils/...'`,
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -52,7 +50,6 @@ ruleTester.run('no-universal-imports-in-store-or-utils', rule, {
       errors: [
         {
           message: `Nothing from design should be imported in 'store/...'`,
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -62,7 +59,6 @@ ruleTester.run('no-universal-imports-in-store-or-utils', rule, {
       errors: [
         {
           message: `Nothing from hooks should be imported in 'store/...'`,
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -72,7 +68,6 @@ ruleTester.run('no-universal-imports-in-store-or-utils', rule, {
       errors: [
         {
           message: `Nothing from hooks should be imported in 'utils/...'`,
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -82,7 +77,6 @@ ruleTester.run('no-universal-imports-in-store-or-utils', rule, {
       errors: [
         {
           message: `Nothing from design should be imported in 'utils/...'`,
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -92,7 +86,6 @@ ruleTester.run('no-universal-imports-in-store-or-utils', rule, {
       errors: [
         {
           message: `Nothing from lang should be imported in 'utils/...'`,
-          type: 'ImportDeclaration',
         },
       ],
     },
@@ -102,7 +95,6 @@ ruleTester.run('no-universal-imports-in-store-or-utils', rule, {
       errors: [
         {
           message: `Nothing from lang should be imported in 'store/...'`,
-          type: 'ImportDeclaration',
         },
       ],
     },

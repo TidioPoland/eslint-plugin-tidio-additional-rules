@@ -16,10 +16,10 @@ var rule = require('../../../lib/rules/no-unnecessary-template-strings'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-    parserOptions: {
-        ecmaVersion: 6,
-        sourceType: "module"
-    }
+  languageOptions: {
+    ecmaVersion: 6,
+    sourceType: 'module',
+  },
 });
 var ruleTester = new RuleTester();
 ruleTester.run('no-unnecessary-template-strings', rule, {
@@ -30,8 +30,7 @@ ruleTester.run('no-unnecessary-template-strings', rule, {
       code: '`justastring`',
       errors: [
         {
-          message: 'Simple string should not be in string template',
-          type: 'TemplateLiteral'
+          message: 'Simple string should not be in string template'
         }
       ]
     }

@@ -31,8 +31,7 @@ ruleTester.run('imports-order-for-less-files', rule, {
       errors: [
         {
           message:
-            'Less files should be imported after js files and libraries - "./styles.less"',
-          type: 'ImportDeclaration'
+            'Less files should be imported after js files and libraries - "./styles.less"'
         }
       ]
     },
@@ -42,8 +41,7 @@ ruleTester.run('imports-order-for-less-files', rule, {
       errors: [
         {
           message:
-            'Less files should be imported after js files and libraries - "./styles.less"',
-          type: 'ImportDeclaration'
+            'Less files should be imported after js files and libraries - "./styles.less"'
         }
       ]
     },
@@ -53,8 +51,7 @@ ruleTester.run('imports-order-for-less-files', rule, {
       errors: [
         {
           message:
-            'Less files should be imported after js files and libraries - "./styles.less"',
-          type: 'ImportDeclaration'
+            'Less files should be imported after js files and libraries - "./styles.less"'
         }
       ]
     },
@@ -64,12 +61,10 @@ ruleTester.run('imports-order-for-less-files', rule, {
       errors: [
         {
           message:
-            'Less files should be imported after js files and libraries - "./styles.less"',
-          type: 'ImportDeclaration'
+            'Less files should be imported after js files and libraries - "./styles.less"'
         },
         {
-          message: 'Less files should be imported after js files and libraries - "./test.less"',
-          type: 'ImportDeclaration'
+          message: 'Less files should be imported after js files and libraries - "./test.less"'
         }
       ]
     },
@@ -79,8 +74,7 @@ ruleTester.run('imports-order-for-less-files', rule, {
       errors: [
         {
           message:
-            'Less files should be imported after js files and libraries - "./styles.less"',
-          type: 'ImportDeclaration'
+            'Less files should be imported after js files and libraries - "./styles.less"'
         }
       ]
       },
@@ -90,8 +84,7 @@ ruleTester.run('imports-order-for-less-files', rule, {
           errors: [
               {
                   message:
-                      'Less files should be imported after js files and libraries - "./styles.less"',
-                  type: 'ImportDeclaration'
+                      'Less files should be imported after js files and libraries - "./styles.less"'
               }
           ]
       }

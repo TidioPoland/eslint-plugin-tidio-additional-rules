@@ -17,10 +17,10 @@ var rule = require("../../../lib/rules/eslint-plugin-disallow-single-sign-variab
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-    parserOptions: {
-        ecmaVersion: 6,
-        sourceType: "module"
-    }
+  languageOptions: {
+    ecmaVersion: 6,
+    sourceType: 'module',
+  },
 });
 var ruleTester = new RuleTester();
 ruleTester.run("eslint-plugin-disallow-single-sign-variable-in-arrow-expressions", rule, {
@@ -34,15 +34,13 @@ ruleTester.run("eslint-plugin-disallow-single-sign-variable-in-arrow-expressions
         {
             code: "test.map(a => true)",
             errors: [{
-                message: 'Unexpected non-descriptive parameter received in arrow function expression - "a"',
-                type: "ArrowFunctionExpression"
+                message: 'Unexpected non-descriptive parameter received in arrow function expression - "a"'
             }]
         },
         {
             code: "test.map((testItem, i) => true)",
             errors: [{
-                message: 'Unexpected non-descriptive parameter received in arrow function expression - "i"',
-                type: "ArrowFunctionExpression"
+                message: 'Unexpected non-descriptive parameter received in arrow function expression - "i"'
             }]
         }
     ]

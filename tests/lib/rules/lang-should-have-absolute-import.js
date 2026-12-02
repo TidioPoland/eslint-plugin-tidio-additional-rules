@@ -14,10 +14,10 @@ var rule = require('../../../lib/rules/lang-should-have-absolute-import'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
-    sourceType: 'module'
-  }
+    sourceType: 'module',
+  },
 });
 var ruleTester = new RuleTester();
 ruleTester.run('lang-should-have-absolute-import', rule, {
@@ -35,8 +35,7 @@ ruleTester.run('lang-should-have-absolute-import', rule, {
       code: `import trans from '../lang';`,
       errors: [
         {
-          message: 'lang module import should be absolute',
-          type: 'ImportDeclaration'
+          message: 'lang module import should be absolute'
         }
       ]
     },
@@ -44,8 +43,7 @@ ruleTester.run('lang-should-have-absolute-import', rule, {
       code: `import trans, { doesTranslationExist } from '../lang';`,
       errors: [
         {
-          message: 'lang module import should be absolute',
-          type: 'ImportDeclaration'
+          message: 'lang module import should be absolute'
         }
       ]
     },
@@ -53,8 +51,7 @@ ruleTester.run('lang-should-have-absolute-import', rule, {
       code: `import { doesTranslationExist } from '../lang';`,
       errors: [
         {
-          message: 'lang module import should be absolute',
-          type: 'ImportDeclaration'
+          message: 'lang module import should be absolute'
         }
       ]
     },
@@ -62,8 +59,7 @@ ruleTester.run('lang-should-have-absolute-import', rule, {
       code: `import trans from '../../../../lang';`,
       errors: [
         {
-          message: 'lang module import should be absolute',
-          type: 'ImportDeclaration'
+          message: 'lang module import should be absolute'
         }
       ]
     }

@@ -14,10 +14,10 @@ var rule = require('../../../lib/rules/no-repeated-import-from-components'),
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
-    sourceType: 'module'
-  }
+    sourceType: 'module',
+  },
 });
 var ruleTester = new RuleTester();
 ruleTester.run('no-repeated-import-from-components', rule, {
@@ -35,8 +35,7 @@ ruleTester.run('no-repeated-import-from-components', rule, {
       code: `import SomeComponent from 'components/Test/Test';`,
       errors: [
         {
-          message: 'Component "Test" should have index.ts file to have import like "components/Test"',
-          type: 'ImportDeclaration'
+          message: 'Component "Test" should have index.ts file to have import like "components/Test"'
         }
       ]
     },

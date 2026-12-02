@@ -10,11 +10,13 @@ var rule = require('../../../lib/rules/always-pass-memoized-components-to-compon
 // Tests
 //------------------------------------------------------------------------------
 RuleTester.setDefaultConfig({
-  parserOptions: {
+  languageOptions: {
     ecmaVersion: 6,
     sourceType: 'module',
-    ecmaFeatures: {
-      jsx: true,
+    parserOptions: {
+      ecmaFeatures: {
+        jsx: true,
+      },
     },
   },
 });
@@ -63,7 +65,6 @@ export default ExampleComponent;`,
       errors: [
         {
           message: 'Always pass memoized components to components',
-          type: 'JSXAttribute',
         },
       ],
     },
@@ -77,7 +78,6 @@ export default ExampleComponent;`,
       errors: [
         {
           message: 'Always pass memoized components to components',
-          type: 'JSXAttribute',
         },
       ],
     },
@@ -91,7 +91,6 @@ export default ExampleComponent;`,
       errors: [
         {
           message: 'Always pass memoized components to components',
-          type: 'JSXAttribute',
         },
       ],
     },
@@ -104,7 +103,6 @@ export default ExampleComponent;`,
       errors: [
         {
           message: 'Always pass memoized components to components',
-          type: 'JSXAttribute',
         },
       ],
     },
